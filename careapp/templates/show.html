@@ -1,0 +1,48 @@
+    {%  extends 'starter-page.html' %}
+    {% load static %}
+
+    {% block title%} Booked Appointments {% endblock %}
+
+    {% block content %}
+
+        {% for message in messages %}
+
+            <p class="alert alert-success"> {{ message }}</p>
+        {% endfor %}
+
+        <h1 class="text-center">List of Booked Appointments</h1>
+        <p class="mt-2"><span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloremque ducimus eos, id iste laudantium quisquam temporibus? Explicabo, quae, voluptates. Ab aut autem beatae dolorem earum enim eum porro soluta suscipit!</span><span>Dignissimos nesciunt repellat unde. Aliquam, dolore dolorem doloremque eos exercitationem harum labore, laboriosam, minus nemo odio qui quis sapiente tenetur vitae voluptate. Nisi officia, praesentium. Exercitationem in necessitatibus porro sapiente!</span></p>
+
+    <table class="table table-dark">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Date & Time</th>
+        <th>Department</th>
+        <th>Doctor</th>
+        <th>Message</th>
+         <th>Action</th>
+
+    </tr>
+    {% for appointment in all %}
+        <tr>
+            <td>{{ appointment.name }}</td>
+            <td>{{ appointment.email }}</td>
+            <td>{{ appointment.phone }}</td>
+            <td>{{ appointment.datetime }}</td>
+            <td>{{ appointment.department }}</td>
+            <td>{{ appointment.doctor }}</td>
+            <td>{{ appointment.message }}</td>
+            <td>
+                <a href="/edit/{{ appointment.id }}" class="btn btn-outline-warning">Edit</a>
+                <a href="/delete/{{ appointment.id }}" class="btn btn-outline-danger">Delete</a>  <!---referencing to the function in views for delete--->
+                <a href="" class="btn btn-outline-success">Pay</a>
+            </td>
+        </tr>
+    {% endfor %}
+
+    </table>
+
+
+    {% endblock %}
